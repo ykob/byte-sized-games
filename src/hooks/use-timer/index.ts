@@ -1,69 +1,90 @@
-import { useEffect, useRef } from 'react';
-import { expireTimer, startTimer, updateTime, useIsTimerExpired } from './store';
+import { useCallback, useEffect, useRef } from 'react';
+import { expireTimer, getTimerState, resetTimer, startTimer, updateTime } from './store';
 
-type useTimerProps = {
+type UseTimerProps = {
   limit?: number | null;
   update?: (delta: number) => void;
 };
 
-export const useTimer = ({ limit = null, update: onUpdate }: useTimerProps = {}) => {
-  const time = useRef(0);
-  const prevTime = useRef(0);
-  const frame = useRef(0);
-  const isRunning = useRef(false);
-  const isExpired = useIsTimerExpired();
+export const useTimer = ({ limit = null, update: onUpdate }: UseTimerProps = {}) => {
+  const timeRef = useRef(0);
+  const prevTimeRef = useRef(0);
+  const frameRef = useRef(0);
+  const isRunningRef = useRef(false);
+  const limitRef = useRef(limit);
+  const onUpdateRef = useRef(onUpdate);
 
-  const update = (timestamp: number) => {
-    if (isRunning.current === false) return;
+  useEffect(() => {
+    limitRef.current = limit;
+    onUpdateRef.current = onUpdate;
+  }, [limit, onUpdate]);
 
-    const deltaTime = prevTime.current === 0 ? 0 : timestamp - prevTime.current;
+  const scheduleTick = useCallback(() => {
+    const tick = (timestamp: number) => {
+      if (!isRunningRef.current) return;
 
-    prevTime.current = timestamp;
-    time.current = time.current + deltaTime;
-    updateTime(time.current);
-    onUpdate?.(deltaTime);
+      const deltaTime = prevTimeRef.current === 0 ? 0 : timestamp - prevTimeRef.current;
+      prevTimeRef.current = timestamp;
 
-    if (limit !== null && time.current >= limit) {
-      isRunning.current = false;
-      time.current = limit;
-      expireTimer(time.current);
-      cancelAnimationFrame(frame.current);
-      return;
-    }
+      const currentLimit = limitRef.current;
+      const nextTime = timeRef.current + deltaTime;
 
-    frame.current = requestAnimationFrame(update);
-  };
-  const start = () => {
-    if (isRunning.current) return;
-    isRunning.current = true;
-    prevTime.current = 0;
-    time.current = 0;
+      if (currentLimit !== null && nextTime >= currentLimit) {
+        const clampedDelta = Math.max(0, currentLimit - timeRef.current);
+        isRunningRef.current = false;
+        timeRef.current = currentLimit;
+        onUpdateRef.current?.(clampedDelta);
+        expireTimer(currentLimit);
+        return;
+      }
+
+      timeRef.current = nextTime;
+      updateTime(nextTime);
+      onUpdateRef.current?.(deltaTime);
+
+      frameRef.current = requestAnimationFrame(tick);
+    };
+
+    frameRef.current = requestAnimationFrame(tick);
+  }, []);
+
+  const start = useCallback(() => {
+    if (isRunningRef.current) return;
+    isRunningRef.current = true;
+    prevTimeRef.current = 0;
+    timeRef.current = 0;
     startTimer();
+    scheduleTick();
+  }, [scheduleTick]);
 
-    frame.current = requestAnimationFrame(update);
-  };
-  const pause = () => {
-    if (!isRunning.current || isExpired) return;
-    isRunning.current = false;
-    cancelAnimationFrame(frame.current);
-  };
-  const play = () => {
-    if (isRunning.current || isExpired) return;
-    isRunning.current = true;
-    prevTime.current = 0;
-    frame.current = requestAnimationFrame(update);
-  };
-  const stop = () => {
-    if (!isRunning.current || isExpired) return;
-    isRunning.current = false;
-    time.current = 0;
-    updateTime(time.current);
-    cancelAnimationFrame(frame.current);
-  };
+  const pause = useCallback(() => {
+    if (!isRunningRef.current || getTimerState().isExpired) return;
+    isRunningRef.current = false;
+    cancelAnimationFrame(frameRef.current);
+  }, []);
+
+  const play = useCallback(() => {
+    if (isRunningRef.current || getTimerState().isExpired) return;
+    isRunningRef.current = true;
+    prevTimeRef.current = 0;
+    scheduleTick();
+  }, [scheduleTick]);
+
+  const stop = useCallback(() => {
+    cancelAnimationFrame(frameRef.current);
+    isRunningRef.current = false;
+    prevTimeRef.current = 0;
+    timeRef.current = 0;
+    resetTimer();
+  }, []);
 
   useEffect(() => {
     return () => {
-      cancelAnimationFrame(frame.current);
+      cancelAnimationFrame(frameRef.current);
+      isRunningRef.current = false;
+      prevTimeRef.current = 0;
+      timeRef.current = 0;
+      resetTimer();
     };
   }, []);
 
