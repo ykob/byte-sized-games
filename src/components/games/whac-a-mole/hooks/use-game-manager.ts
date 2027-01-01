@@ -1,6 +1,6 @@
 import { useAtomValue, useSetAtom } from 'jotai';
 import { useEffect } from 'react';
-import { useIsTimerExpired, useTimer } from '~/hooks/';
+import { useIsTimerExpired, useTimer } from '~/hooks';
 import {
   getIsPlayingAtom,
   getLifeAtom,
