@@ -60,27 +60,34 @@ export const createMoles = (): Mole[] => {
     })
     .sort((a, b) => a.time - b.time);
 
+  const holeEndTimes = Array.from({ length: HOLE_COUNT }, () => 0);
+
   for (let i = 0; i < baseArray.length; i++) {
     const mole = baseArray[i];
     const progress = i / (TOTAL_MOLE_COUNT - 1);
     const visibleDuration =
       MAX_VISIBLE_DURATION - (MAX_VISIBLE_DURATION - MIN_VISIBLE_DURATION) * progress;
 
-    let position = 0;
-    while (true) {
-      position = Math.floor(Math.random() * HOLE_COUNT);
-
-      const lastMoleInSameHole = moles.findLast((mole) => mole.position === position);
-
-      if (!lastMoleInSameHole) {
-        break;
-      }
-
-      const lastMoleEndTime = lastMoleInSameHole.time + lastMoleInSameHole.visibleDuration;
-      if (mole.time >= lastMoleEndTime) {
-        break;
+    const availableHoles: number[] = [];
+    for (let hole = 0; hole < HOLE_COUNT; hole++) {
+      if (mole.time >= holeEndTimes[hole]) {
+        availableHoles.push(hole);
       }
     }
+
+    let position: number;
+    if (availableHoles.length > 0) {
+      position = availableHoles[Math.floor(Math.random() * availableHoles.length)];
+    } else {
+      // 全穴が埋まっている場合は最も早く終了する穴をフォールバックとして選択し、無限ループを防ぐ
+      position = holeEndTimes.reduce(
+        (earliestHole, endTime, hole) =>
+          endTime < holeEndTimes[earliestHole] ? hole : earliestHole,
+        0
+      );
+    }
+
+    holeEndTimes[position] = mole.time + visibleDuration;
 
     moles.push({
       ...mole,

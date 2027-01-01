@@ -1,6 +1,6 @@
 import { mdiStarCircle } from '@mdi/js';
-import Icon from '@mdi/react';
 import { formatScore } from '~/utils';
+import { Icon } from './icon';
 
 type Props = {
   score: number;

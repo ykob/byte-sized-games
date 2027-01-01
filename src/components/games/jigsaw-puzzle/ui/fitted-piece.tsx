@@ -28,7 +28,7 @@ const FittedPieceComponent = ({ index }: FittedPieceProps) => {
     if (!piece) return;
 
     setRect(piece.getBoundingClientRect());
-  }, [pieceRef]);
+  }, [boardSize, isGrabbing]);
 
   const transform = () => {
     if (!isGrabbing) {

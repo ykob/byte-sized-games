@@ -90,6 +90,8 @@ export const grabPieceAtom = atom(null, (_, set, index: number) => {
 export const releasePieceAtom = atom(null, (get, set, index: number) => {
   const grabIndex = get(grabIndexAtom);
 
+  if (grabIndex === -1) return;
+
   if (index === grabIndex) {
     const pieces = get(piecesAtom);
     const newPieces = pieces.map((piece) => {
@@ -122,6 +124,8 @@ export const getPieceCursorPositionAtom = atomFamily((index: number) =>
   })
 );
 
-export const setCursorPositionAtom = atom(null, (_, set, position: { x: number; y: number }) => {
+export const setCursorPositionAtom = atom(null, (get, set, position: { x: number; y: number }) => {
+  if (get(grabIndexAtom) === -1) return;
+
   set(cursorPositionAtom, position);
 });
