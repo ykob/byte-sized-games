@@ -32,7 +32,15 @@ const UnfittedPieceComponent = ({ index }: UnfittedPieceProps) => {
     if (!piece) return;
 
     setRect(piece.getBoundingClientRect());
-  }, [x, y]);
+  }, [x, y, boardSize]);
+
+  const startGrab = (clientX: number, clientY: number) => {
+    if (pieceRef.current) {
+      setRect(pieceRef.current.getBoundingClientRect());
+    }
+    grabPiece(index);
+    setCursorPosition({ x: clientX, y: clientY });
+  };
 
   const transform = () => {
     if (!isGrabbing) {
@@ -62,12 +70,14 @@ const UnfittedPieceComponent = ({ index }: UnfittedPieceProps) => {
         left: `calc(${x} / ${column - 1} * 70% + 15%)`,
         top: `calc(${y} / ${row - 1} * 60% + 20%)`,
       }}
-      onMouseDown={() => {
-        grabPiece(index);
+      onMouseDown={(event) => {
+        startGrab(event.clientX, event.clientY);
       }}
       onTouchStart={(event) => {
-        grabPiece(index);
-        setCursorPosition({ x: event.touches[0].clientX, y: event.touches[0].clientY });
+        const touch = event.touches[0];
+        if (!touch) return;
+
+        startGrab(touch.clientX, touch.clientY);
       }}
     >
       <div
