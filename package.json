@@ -22,7 +22,6 @@
   "dependencies": {
     "@astrojs/react": "^6.0.5",
     "@mdi/js": "^7.4.47",
-    "@mdi/react": "^1.6.1",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.5.3",
     "clsx": "^2.1.1",

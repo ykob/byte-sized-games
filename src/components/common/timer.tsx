@@ -1,6 +1,6 @@
 import { mdiTimer } from '@mdi/js';
-import Icon from '@mdi/react';
 import { zeroPadding } from '~/utils';
+import { Icon } from './icon';
 
 type TimerProps = {
   time: number;
