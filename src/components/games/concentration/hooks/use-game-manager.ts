@@ -22,22 +22,33 @@ export const useGameManager = () => {
 
     if (selectedCardNumbers[0] === selectedCardNumbers[1]) {
       matchCards();
-    } else {
-      setTimeout(() => {
-        backOverCards();
-      }, 500);
+      return;
     }
+
+    const timerId = setTimeout(() => {
+      backOverCards();
+    }, 500);
+
+    return () => {
+      clearTimeout(timerId);
+    };
   }, [selectedCardNumbers, matchCards, backOverCards]);
 
   const isMatchedAllCards = useAtomValue(isMatchedAllCardsAtom);
   const onGameOver = useSetAtom(onGameOverAtom);
 
   useEffect(() => {
-    if (isMatchedAllCards) {
-      setTimeout(() => {
-        onGameOver();
-      }, 500);
+    if (!isMatchedAllCards) {
+      return;
     }
+
+    const timerId = setTimeout(() => {
+      onGameOver();
+    }, 500);
+
+    return () => {
+      clearTimeout(timerId);
+    };
   }, [isMatchedAllCards, onGameOver]);
 
   // Handlers
