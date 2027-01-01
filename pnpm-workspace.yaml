@@ -1,2 +1,8 @@
 allowBuilds:
   esbuild: true
+
+overrides:
+  css-select: ^7.0.0
+  css-what: '>=8.1.0'
+  domutils: '>=4.1.0'
+  zod: '>=4.6.6'
