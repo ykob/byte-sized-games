@@ -87,7 +87,8 @@ type FallingItem = {
   type: FallingItemType;
 };
 
-let currentAcceleration = BASE_ACCELERATION;
+const HIT_THRESHOLD = 1;
+const currentAccelerationAtom = atom(BASE_ACCELERATION);
 
 const selectFallingItemType = (score: number) => {
   const currentScore = Math.min(score, MAX_SCORE_FOR_PROBABILITY_CALC);
@@ -140,10 +141,12 @@ export const updateFallingItemsAtom = atom(null, (get, set, delta: number) => {
   const prevItems = get(fallingItemsAtom);
   const catcherPositionX = get(getCatcherPositionXAtom);
   const score = get(scoreAtom);
-  const farestVelocity = Math.min(...prevItems.map((item) => item.velocity));
+  let farthestVelocity = Math.min(...prevItems.map((item) => item.velocity));
+  let currentAcceleration = get(currentAccelerationAtom);
 
   const newItems = prevItems.map((item) => {
     const newItem = { ...item };
+    const prevVelocity = item.velocity;
 
     newItem.velocity += (newItem.acceleration * delta) / 1000;
     if (newItem.hit === false) {
@@ -151,14 +154,19 @@ export const updateFallingItemsAtom = atom(null, (get, set, delta: number) => {
     }
     if (newItem.velocity > Y_LIMIT) {
       const x = Math.floor(Math.random() * 5);
+      farthestVelocity -= Y_DIFF;
       newItem.x = isLane(x) ? x : INITIAL_CATCHER_LANE;
-      newItem.y = newItem.velocity = farestVelocity - Y_DIFF;
-      newItem.acceleration = Math.min(currentAcceleration + ADD_ACCELERATION, MAX_ACCELERATION);
-      currentAcceleration = newItem.acceleration;
+      newItem.y = newItem.velocity = farthestVelocity;
+      currentAcceleration = Math.min(currentAcceleration + ADD_ACCELERATION, MAX_ACCELERATION);
+      newItem.acceleration = currentAcceleration;
       newItem.hit = false;
       newItem.type = selectFallingItemType(score);
-    }
-    if (newItem.hit === false && catcherPositionX === newItem.x && Math.abs(newItem.velocity) < 1) {
+    } else if (
+      newItem.hit === false &&
+      catcherPositionX === newItem.x &&
+      prevVelocity < HIT_THRESHOLD &&
+      newItem.velocity > -HIT_THRESHOLD
+    ) {
       newItem.hit = true;
       if (newItem.type === 'FAULT') {
         set(decrementLifeAtom);
@@ -169,10 +177,11 @@ export const updateFallingItemsAtom = atom(null, (get, set, delta: number) => {
     return newItem;
   });
 
+  set(currentAccelerationAtom, currentAcceleration);
   set(fallingItemsAtom, newItems);
 });
 
 export const resetFallingItemsAtom = atom(null, (_, set) => {
   set(fallingItemsAtom, createFallingItems(0));
-  currentAcceleration = BASE_ACCELERATION;
+  set(currentAccelerationAtom, BASE_ACCELERATION);
 });

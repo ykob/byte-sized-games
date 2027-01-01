@@ -1,12 +1,21 @@
-import { useSetAtom } from 'jotai';
+import { useAtomValue, useSetAtom } from 'jotai';
 import { useEffect } from 'react';
-import { moveCatcherLeftAtom, moveCatcherRightAtom } from '../stores';
+import {
+  getGameOverAtom,
+  getIsPlayingAtom,
+  moveCatcherLeftAtom,
+  moveCatcherRightAtom,
+} from '../stores';
 
 export const useKeyMove = () => {
+  const isPlaying = useAtomValue(getIsPlayingAtom);
+  const gameOver = useAtomValue(getGameOverAtom);
   const moveCatcherLeft = useSetAtom(moveCatcherLeftAtom);
   const moveCatcherRight = useSetAtom(moveCatcherRightAtom);
 
   useEffect(() => {
+    if (!isPlaying || gameOver) return;
+
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'ArrowLeft') {
         moveCatcherLeft();
@@ -22,5 +31,5 @@ export const useKeyMove = () => {
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [moveCatcherLeft, moveCatcherRight]);
+  }, [gameOver, isPlaying, moveCatcherLeft, moveCatcherRight]);
 };
