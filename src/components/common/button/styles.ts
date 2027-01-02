@@ -16,7 +16,7 @@ const buttonTypeStyles: Record<ButtonType, string> = {
 export const styles = {
   container: ({ buttonType = 'primary', circle = false }: ButtonStyleProps = {}) =>
     cn(
-      'h-[3.2rem] flex items-center justify-center cursor-pointer rounded-full text-2xl tracking-[0.04em] transition-all duration-100',
+      'flex h-[3.2rem] cursor-pointer items-center justify-center rounded-full text-2xl tracking-[0.04em] transition-all duration-100',
       buttonTypeStyles[buttonType],
       circle ? 'w-[3.2rem]' : 'px-[1.6rem]'
     ),

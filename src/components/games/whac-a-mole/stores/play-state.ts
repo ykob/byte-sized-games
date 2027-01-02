@@ -62,7 +62,7 @@ export const hitGoodMoleAtom = atom(null, (get, set, index: number) => {
   const moles = get(molesAtom);
   const mole = moles[index];
 
-  if (!mole || !mole.show || mole.hide || mole.hit) return;
+  if (!mole?.show || mole.hide || mole.hit) return;
 
   set(
     molesAtom,
@@ -75,7 +75,7 @@ export const hitBadMoleAtom = atom(null, (get, set, index: number) => {
   const moles = get(molesAtom);
   const mole = moles[index];
 
-  if (!mole || !mole.show || mole.hide || mole.hit) return;
+  if (!mole?.show || mole.hide || mole.hit) return;
 
   set(
     molesAtom,

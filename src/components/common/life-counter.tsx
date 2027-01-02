@@ -8,10 +8,12 @@ type Props = {
 };
 
 export const LifeCounter = ({ className, current, max }: Props) => {
+  const slots = Array.from({ length: max }, (_, i) => i + 1);
+
   return (
     <div className={cn('flex items-center gap-1', className)}>
-      {[...Array(max)].map((_, index) => {
-        return <LifeMarker key={index} lost={index >= current} />;
+      {slots.map((slot) => {
+        return <LifeMarker key={slot} lost={slot > current} />;
       })}
     </div>
   );

@@ -13,7 +13,7 @@ const CardComponent = ({ index }: CardProps) => {
   const flipCard = useSetAtom(flipCardAtom);
 
   return (
-    <button onClick={() => flipCard(id)}>
+    <button type="button" onClick={() => flipCard(id)}>
       <div className="relative aspect-[480/746] cursor-pointer [perspective:1000px]">
         <CardFrontside flipped={flipped} number={number} />
         <CardBackside flipped={flipped} />

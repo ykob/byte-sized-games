@@ -1,9 +1,9 @@
 import { cn } from '~/utils';
 import { Card } from './card';
 
-export const Cards = () => {
-  const cards = Array.from({ length: 12 }, (_, i) => i);
+const cardIndices = Array.from({ length: 12 }, (_, i) => i);
 
+export const Cards = () => {
   return (
     <div
       className={cn(
@@ -15,8 +15,8 @@ export const Cards = () => {
         '[perspective:100px]'
       )}
     >
-      {cards.map((_, index) => {
-        return <Card key={`card-${index}`} index={index} />;
+      {cardIndices.map((cardIndex) => {
+        return <Card key={`card-${cardIndex}`} index={cardIndex} />;
       })}
     </div>
   );

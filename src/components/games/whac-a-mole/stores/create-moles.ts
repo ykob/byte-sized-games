@@ -50,7 +50,7 @@ export const createMoles = (): Mole[] => {
     .map((mole, i) => {
       const progress = i / (TOTAL_MOLE_COUNT - 1);
       const rushExponent = 1.2;
-      const easedProgress = Math.pow(progress, rushExponent);
+      const easedProgress = progress ** rushExponent;
       const baseTime =
         (1.0 - easedProgress) * (TOTAL_GAME_TIME - MIN_VISIBLE_DURATION - JITTER - INTRO_TIME) +
         INTRO_TIME;

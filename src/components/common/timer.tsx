@@ -11,17 +11,16 @@ export const Timer = ({ time }: TimerProps) => {
   const second = Math.floor(safeTime / 1000);
   const millisecond = Math.floor((safeTime - second * 1000) / 10);
   const formatted = `${zeroPadding(second, 2)}.${zeroPadding(millisecond, 2)}`;
+  const digits = Array.from(formatted, (char, slot) => ({ char, slot }));
 
   return (
     <div className="flex items-center">
       <Icon path={mdiTimer} size={2} />
-      <div
-        className="flex items-center text-3xl leading-none font-medium tabular-nums"
-        aria-label={formatted}
-      >
-        {formatted.split('').map((char, index) => (
+      <div className="flex items-center text-3xl leading-none font-medium tabular-nums">
+        <span className="sr-only">{formatted}</span>
+        {digits.map(({ char, slot }) => (
           <span
-            key={index}
+            key={slot}
             aria-hidden="true"
             className={
               char === '.'
