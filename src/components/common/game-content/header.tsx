@@ -1,6 +1,6 @@
 import logo from '~/assets/img/logo.png';
 import { cn } from '~/utils';
-import { GithubLink } from './github-link';
+import { GithubLink } from '../github-link';
 import { HomeLink } from './home-link';
 
 const headerResponsiveStyles = {
