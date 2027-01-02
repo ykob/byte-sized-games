@@ -14,9 +14,11 @@
     "build:guide": "tsx scripts/bundle-gemini-guide.ts",
     "preview": "astro preview",
     "astro": "astro",
-    "lint": "eslint .",
-    "format": "prettier --check .",
-    "format:write": "prettier --write .",
+    "lint": "biome lint .",
+    "format": "biome format .",
+    "format:write": "biome format --write .",
+    "check": "biome check .",
+    "check:write": "biome check --write .",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
@@ -33,23 +35,13 @@
     "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
-    "@eslint/js": "^10.0.1",
+    "@biomejs/biome": "^2.6.12",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
-    "eslint": "^10.17.0",
-    "eslint-config-prettier": "^10.2.0",
-    "eslint-plugin-react-hooks": "^7.1.1",
-    "eslint-plugin-react-refresh": "^0.5.8",
-    "globals": "^17.15.1",
-    "prettier": "^3.8.2",
-    "prettier-plugin-astro": "^0.14.1",
-    "prettier-plugin-organize-imports": "^4.3.0",
-    "prettier-plugin-tailwindcss": "^0.8.1",
     "sharp": "^0.35.6",
     "tsx": "^4.23.18",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.79.0",
     "vite-plugin-image-optimizer": "^2.0.3"
   }
 }
