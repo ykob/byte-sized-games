@@ -1,6 +1,6 @@
 import { memo } from 'react';
 import { Timer as CommonTimer } from '~/components/common';
-import { useTimerValue } from '~/hooks/use-timer/store';
+import { useTimerValue } from '~/hooks';
 
 const TimerComponent = () => {
   const time = useTimerValue();

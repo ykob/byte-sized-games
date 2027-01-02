@@ -19,6 +19,11 @@ export const startTimer = () => {
   timerStore.set(timeAtom, 0);
 };
 
+export const resetTimer = () => {
+  timerStore.set(isExpiredAtom, false);
+  timerStore.set(timeAtom, 0);
+};
+
 export const expireTimer = (time: number) => {
   timerStore.set(isExpiredAtom, true);
   timerStore.set(timeAtom, time);

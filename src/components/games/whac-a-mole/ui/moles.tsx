@@ -1,5 +1,5 @@
 import { useAtomValue, useSetAtom } from 'jotai';
-import { useTimerValue } from '~/hooks/use-timer/store';
+import { useTimerValue } from '~/hooks';
 import { getMolesAtom, hitBadMoleAtom, hitGoodMoleAtom } from '../stores';
 import { Mole } from './mole';
 
