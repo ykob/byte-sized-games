@@ -14,13 +14,6 @@ updates:
       time: '09:00'
       timezone: 'Asia/Tokyo'
     groups:
-      eslint:
-        patterns:
-          - 'eslint'
-          - '@eslint/js'
-      pandacss:
-        patterns:
-          - '@pandacss/*'
       react:
         patterns:
           - 'react*'
