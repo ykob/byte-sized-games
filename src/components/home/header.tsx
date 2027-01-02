@@ -3,13 +3,13 @@ import { GithubLink } from '~/components/common';
 
 export const Header = () => {
   return (
-    <div className="flex flex-col items-center justify-center gap-[clamp(1rem,3cqw,2rem)]">
+    <header className="flex flex-col items-center justify-center gap-[clamp(1rem,3cqw,2rem)]">
       <h1 className="w-[80%] max-w-[480px]">
         <img src={logo.src} alt="Byte Sized Games" />
       </h1>
       <div>
         <GithubLink />
       </div>
-    </div>
+    </header>
   );
 };

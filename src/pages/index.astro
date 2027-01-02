@@ -24,6 +24,8 @@ const pages = Object.entries<{ url: string; title: string; publish: boolean }>(
 <Layout description={description}>
   <ContentContainer>
     <Header />
-    <GameList pages={pages} />
+    <main>
+      <GameList pages={pages} />
+    </main>
   </ContentContainer>
 </Layout>

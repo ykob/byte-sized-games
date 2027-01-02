@@ -47,7 +47,7 @@ export const GameContent = ({ children }: PropsWithChildren) => {
       <div className="@min-[480px]/content:grid @min-[480px]/content:min-h-[100svh] @min-[480px]/content:place-items-center">
         <div className={cn(layoutResponsiveStyles.medium, layoutResponsiveStyles.large)}>
           <Header />
-          <div className={cn(gameFrameStyles.base, gameFrameStyles.desktopFrame)}>{children}</div>
+          <main className={cn(gameFrameStyles.base, gameFrameStyles.desktopFrame)}>{children}</main>
         </div>
       </div>
     </div>
