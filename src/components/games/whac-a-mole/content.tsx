@@ -13,10 +13,12 @@ export const Content = () => {
     <div>
       <GameUIContainer>
         <LifeView />
-        <ScoreView />
         <Timer />
       </GameUIContainer>
       <Moles />
+      <GameUIContainer position="bottom" className="justify-center">
+        <ScoreView />
+      </GameUIContainer>
       {!isPlaying && <GameIntroduction title="Whac a Mole" startGame={handleStartGame} />}
       {gameOver && <GameOver content={<FinalScore />} retryGame={handleResetGame} />}
     </div>
