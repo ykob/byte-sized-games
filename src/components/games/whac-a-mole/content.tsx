@@ -2,7 +2,7 @@ import { useAtomValue } from 'jotai';
 import { GameIntroduction, GameOver, GameUIContainer } from '~/components/common';
 import { useGameManager } from './hooks';
 import { getGameOverAtom, getIsPlayingAtom } from './stores';
-import { FinalScore, Moles, ScoreView, Timer } from './ui';
+import { FinalScore, LifeView, Moles, ScoreView, Timer } from './ui';
 
 export const Content = () => {
   const { handleStartGame, handleResetGame } = useGameManager();
@@ -12,6 +12,7 @@ export const Content = () => {
   return (
     <div>
       <GameUIContainer>
+        <LifeView />
         <ScoreView />
         <Timer />
       </GameUIContainer>
