@@ -1,10 +1,13 @@
 import { shuffleArray } from '~/utils';
+import { TOTAL_MOLE_COUNT } from './constants';
 
-type MoleType = 'good' | 'bad';
-type Mole = {
+export type MoleType = 'good' | 'bad';
+export type Mole = {
   id: number;
   hit: boolean;
+  hide: boolean;
   position: number;
+  show: boolean;
   time: number;
   type: MoleType;
   visibleDuration: number;
@@ -13,7 +16,6 @@ type Mole = {
 const HOLE_COUNT = 9;
 const INTRO_TIME = 500;
 const TOTAL_GAME_TIME = 29500;
-const TOTAL_MOLE_COUNT = 80;
 const HIT_MOLE_COUNT = 50;
 const MAX_VISIBLE_DURATION = 1500;
 const MIN_VISIBLE_DURATION = 750;
@@ -24,7 +26,9 @@ export const createMoles = (): Mole[] => {
   const baseMoleProps = {
     visibleDuration: 0,
     hit: false,
+    hide: false,
     position: 0,
+    show: false,
     time: 0,
   };
   const baseArray: Mole[] = shuffleArray([

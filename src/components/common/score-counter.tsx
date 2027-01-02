@@ -7,10 +7,21 @@ type Props = {
 };
 
 export const ScoreCounter = ({ score }: Props) => {
+  const formatted = formatScore(score);
+
   return (
     <div className="flex items-center">
       <Icon path={mdiStarCircle} size={2} />
-      <div className="text-3xl leading-none font-medium">{formatScore(score)}</div>
+      <div
+        className="flex items-center text-3xl leading-none font-medium tabular-nums"
+        aria-label={formatted}
+      >
+        {formatted.split('').map((char, index) => (
+          <span key={index} aria-hidden="true" className="inline-block w-[0.64em] text-center">
+            {char}
+          </span>
+        ))}
+      </div>
     </div>
   );
 };
