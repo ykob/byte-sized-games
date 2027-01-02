@@ -1,6 +1,6 @@
 import { useAtomValue } from 'jotai';
 import { LifeCounter } from '~/components/common';
-import { INITIAL_LIFE, getLifeAtom } from '../stores';
+import { getLifeAtom, INITIAL_LIFE } from '../stores';
 
 export const LifeView = () => {
   const life = useAtomValue(getLifeAtom);

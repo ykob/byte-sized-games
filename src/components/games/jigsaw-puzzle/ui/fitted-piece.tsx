@@ -23,6 +23,7 @@ const FittedPieceComponent = ({ index }: FittedPieceProps) => {
   const pieceRef = useRef<HTMLDivElement>(null);
   const [rect, setRect] = useState({ left: 0, top: 0 });
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: re-measure DOM rect when board size or grab state changes
   useEffect(() => {
     const piece = pieceRef.current;
     if (!piece) return;

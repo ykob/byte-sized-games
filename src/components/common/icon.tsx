@@ -7,7 +7,13 @@ export const Icon = ({ path, size = 1 }: IconProps) => {
   const width = 24 * size;
 
   return (
-    <svg width={width} height={width} className="inline-block fill-current" viewBox="0 0 24 24">
+    <svg
+      aria-hidden="true"
+      width={width}
+      height={width}
+      className="inline-block fill-current"
+      viewBox="0 0 24 24"
+    >
       <path d={path} />
     </svg>
   );

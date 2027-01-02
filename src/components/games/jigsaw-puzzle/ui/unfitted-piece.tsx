@@ -27,6 +27,7 @@ const UnfittedPieceComponent = ({ index }: UnfittedPieceProps) => {
   const setCursorPosition = useSetAtom(setCursorPositionAtom);
   const [rect, setRect] = useState({ left: 0, top: 0 });
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: re-measure DOM rect when piece position or board size changes
   useEffect(() => {
     const piece = pieceRef.current;
     if (!piece) return;
@@ -57,6 +58,7 @@ const UnfittedPieceComponent = ({ index }: UnfittedPieceProps) => {
 
   return (
     <button
+      type="button"
       ref={pieceRef}
       className={cn(
         // Layout & Position

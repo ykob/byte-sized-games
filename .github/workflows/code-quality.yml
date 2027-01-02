@@ -20,10 +20,8 @@ jobs:
         run: pnpm install
       - name: Sync Astro types
         run: npx astro sync
-      - name: Run lint
-        run: pnpm lint
-      - name: Run format check
-        run: pnpm format
+      - name: Run check (lint & format)
+        run: pnpm check
   type-check:
     runs-on: ubuntu-latest
     steps:
