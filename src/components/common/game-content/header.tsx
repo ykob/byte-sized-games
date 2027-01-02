@@ -22,7 +22,7 @@ const headerResponsiveStyles = {
 
 export const Header = () => {
   return (
-    <div
+    <header
       className={cn(
         headerResponsiveStyles.base,
         headerResponsiveStyles.medium,
@@ -36,6 +36,6 @@ export const Header = () => {
         <HomeLink />
         <GithubLink />
       </div>
-    </div>
+    </header>
   );
 };

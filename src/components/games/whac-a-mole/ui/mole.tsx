@@ -22,9 +22,13 @@ const MoleComponent = ({ index }: MoleProps) => {
     }
   };
 
+  const isInteractive = show && !hide && !hit;
+
   return (
     <button
       type="button"
+      aria-hidden={!isInteractive}
+      tabIndex={isInteractive ? 0 : -1}
       className={cn(
         // Layout & Sizing
         'absolute h-[33.33%] w-[33.33%] overflow-hidden',

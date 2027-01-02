@@ -59,6 +59,8 @@ const UnfittedPieceComponent = ({ index }: UnfittedPieceProps) => {
   return (
     <button
       type="button"
+      aria-label={`Puzzle piece ${index + 1}`}
+      disabled={fitted}
       ref={pieceRef}
       className={cn(
         // Layout & Position

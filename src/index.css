@@ -105,4 +105,5 @@
 html,
 body {
   overscroll-behavior-y: none;
+  touch-action: manipulation;
 }

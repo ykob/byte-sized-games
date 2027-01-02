@@ -12,6 +12,7 @@ export const LifeCounter = ({ className, current, max }: Props) => {
 
   return (
     <div className={cn('flex items-center gap-1', className)}>
+      <span className="sr-only">{`Life: ${current} of ${max}`}</span>
       {slots.map((slot) => {
         return <LifeMarker key={slot} lost={slot > current} />;
       })}
