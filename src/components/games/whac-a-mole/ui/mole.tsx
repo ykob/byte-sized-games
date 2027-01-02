@@ -1,19 +1,30 @@
+import { useAtomValue, useSetAtom } from 'jotai';
+import { memo } from 'react';
 import { cn } from '~/utils';
+import { getMolePropsAtom, hitBadMoleAtom, hitGoodMoleAtom } from '../stores';
 import { MoleBad } from './mole-bad';
 import { MoleGood } from './mole-good';
 
 type MoleProps = {
-  hide: boolean;
-  hit: boolean;
-  position: number;
-  show: boolean;
-  type: 'good' | 'bad';
-  onClick: () => void;
+  index: number;
 };
 
-export const Mole = ({ hide, hit, position, show, type, onClick }: MoleProps) => {
+const MoleComponent = ({ index }: MoleProps) => {
+  const { hide, hit, position, show, type } = useAtomValue(getMolePropsAtom(index));
+  const hitBadMole = useSetAtom(hitBadMoleAtom);
+  const hitGoodMole = useSetAtom(hitGoodMoleAtom);
+
+  const handleClick = () => {
+    if (type === 'good') {
+      hitGoodMole(index);
+    } else {
+      hitBadMole(index);
+    }
+  };
+
   return (
     <button
+      type="button"
       className={cn(
         // Layout & Sizing
         'absolute h-[33.33%] w-[33.33%] overflow-hidden',
@@ -26,7 +37,7 @@ export const Mole = ({ hide, hit, position, show, type, onClick }: MoleProps) =>
         top: `${(position % 3) * 33.333}%`,
         left: `${Math.floor(position / 3) * 33.333}%`,
       }}
-      onClick={onClick}
+      onClick={handleClick}
     >
       {type === 'good' ? (
         <MoleGood show={show} hide={hide} hit={hit} />
@@ -36,3 +47,5 @@ export const Mole = ({ hide, hit, position, show, type, onClick }: MoleProps) =>
     </button>
   );
 };
+
+export const Mole = memo(MoleComponent);

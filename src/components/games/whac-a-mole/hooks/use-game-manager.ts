@@ -2,17 +2,20 @@ import { useAtomValue, useSetAtom } from 'jotai';
 import { useEffect } from 'react';
 import { useIsTimerExpired, useTimer } from '~/hooks';
 import {
+  GAME_DURATION_MS,
   getIsPlayingAtom,
   getLifeAtom,
   onGameOverAtom,
   resetGameAtom,
   startGameAtom,
+  updateMolesAtom,
 } from '../stores';
 
 export const useGameManager = () => {
-  const GAME_DURATION_MS = 30000;
+  const updateMoles = useSetAtom(updateMolesAtom);
   const { start: startTimer, stop: stopTimer } = useTimer({
     limit: GAME_DURATION_MS,
+    update: updateMoles,
   });
   const startGame = useSetAtom(startGameAtom);
   const resetGame = useSetAtom(resetGameAtom);
