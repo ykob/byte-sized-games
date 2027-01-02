@@ -22,7 +22,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@astrojs/react": "^6.0.5",
+    "@astrojs/react": "^7.1.11",
     "@mdi/js": "^7.4.47",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.5.5",
