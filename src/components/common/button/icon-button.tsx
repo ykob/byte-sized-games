@@ -1,10 +1,10 @@
-import { clsx as cx } from 'clsx';
-import type { ComponentPropsWithoutRef, ElementType, PropsWithChildren } from 'react';
-import { Icon } from '../icon.tsx';
-import { styles } from './styles.ts';
+import type { ComponentPropsWithoutRef, ElementType, PropsWithChildren, ReactNode } from 'react';
+import { cn } from '~/utils';
+import { Icon } from '../icon';
+import { type ButtonType, styles } from './styles';
 
 type BaseIconButtonProps = {
-  buttonType?: 'primary' | 'secondary' | 'danger';
+  buttonType?: ButtonType;
   circle?: boolean;
   iconPath: string;
 };
@@ -16,7 +16,7 @@ type IconButtonProps<C extends ElementType> = BaseIconButtonProps &
   }> &
   Omit<
     ComponentPropsWithoutRef<C>,
-    keyof (BaseIconButtonProps & { as?: C; children?: React.ReactNode; className?: string })
+    keyof (BaseIconButtonProps & { as?: C; children?: ReactNode; className?: string })
   >;
 
 export const IconButton = <C extends ElementType = 'button'>({
@@ -29,10 +29,12 @@ export const IconButton = <C extends ElementType = 'button'>({
   ...props
 }: IconButtonProps<C>) => {
   const Component = as || 'button';
+  const defaultProps = Component === 'button' ? { type: 'button' as const } : {};
 
   return (
     <Component
-      className={cx(
+      {...defaultProps}
+      className={cn(
         styles.container({
           buttonType,
           circle,
