@@ -76,7 +76,7 @@ export const resetPiecesAtom = atom(null, (_, set) => {
 // ==================================================
 const grabIndexAtom = atom(-1);
 
-export const getIsPeaceGrabbingAtom = atomFamily((index: number) =>
+export const getIsPieceGrabbingAtom = atomFamily((index: number) =>
   atom((get) => {
     const grabIndex = get(grabIndexAtom);
     return index === grabIndex;

@@ -1,5 +1,5 @@
 import { mdiGithub } from '@mdi/js';
-import { IconButton } from '~/components/common';
+import { IconButton } from './button';
 
 export const GithubLink = () => {
   return (

@@ -3,7 +3,7 @@ import { ContentContainer, GameList, Header } from '~/components/home/';
 import Layout from '~/layouts/layout.astro';
 
 export const description =
-  'Byte Sized Game is a collection of casual mini-games for quick fun in your browser. Built with a modern tech stack of React and Astro, this project demonstrates interactive front-end skills.';
+  'Byte Sized Games is a collection of casual mini-games for quick fun in your browser. Built with a modern tech stack of React and Astro, this project demonstrates interactive front-end skills.';
 
 const pages = Object.entries<{ url: string; title: string; publish: boolean }>(
   import.meta.glob('./game/*.astro', { eager: true })

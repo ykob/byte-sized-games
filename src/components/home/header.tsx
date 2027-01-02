@@ -1,5 +1,5 @@
 import logo from '~/assets/img/logo.png';
-import { GithubLink } from '~/components/home/github-link';
+import { GithubLink } from '~/components/common';
 
 export const Header = () => {
   return (

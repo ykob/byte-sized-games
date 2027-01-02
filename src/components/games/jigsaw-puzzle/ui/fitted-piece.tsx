@@ -4,7 +4,7 @@ import { cn } from '~/utils';
 import {
   getBoardSizeAtom,
   getGridAtom,
-  getIsPeaceGrabbingAtom,
+  getIsPieceGrabbingAtom,
   getPieceCursorPositionAtom,
   getPiecePropsAtom,
 } from '../stores';
@@ -18,7 +18,7 @@ const FittedPieceComponent = ({ index }: FittedPieceProps) => {
   const { column, row } = useAtomValue(getGridAtom);
   const { fitted } = useAtomValue(getPiecePropsAtom(index));
   const cursorPosition = useAtomValue(getPieceCursorPositionAtom(index));
-  const isGrabbing = useAtomValue(getIsPeaceGrabbingAtom(index));
+  const isGrabbing = useAtomValue(getIsPieceGrabbingAtom(index));
   const boardSize = useAtomValue(getBoardSizeAtom);
   const pieceRef = useRef<HTMLDivElement>(null);
   const [rect, setRect] = useState({ left: 0, top: 0 });

@@ -1,6 +1,6 @@
 import BombImage from '~/assets/img/common/bomb.png';
+import { ExplosionEffect } from '~/components/common';
 import { cn } from '~/utils';
-import { ExplosionEffect } from './explosion-effect';
 
 type MoleBadProps = {
   show: boolean;

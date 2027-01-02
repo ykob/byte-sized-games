@@ -9,6 +9,6 @@ export const publish = import.meta.env.DEV || false;
 
 <Layout title={title}>
   <GameContent>
-    <Content client:visible />
+    <Content client:only="react" />
   </GameContent>
 </Layout>

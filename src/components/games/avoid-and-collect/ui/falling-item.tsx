@@ -1,19 +1,12 @@
 import { useAtomValue } from 'jotai';
+import { ExplosionEffect } from '~/components/common';
 import { cn } from '~/utils';
-import { getFallingItemPropsAtom, type Lane } from '../stores';
-import { ExplosionEffect } from './explosion-effect';
+import { getFallingItemPropsAtom } from '../stores';
 import { FallingItemImage } from './falling-item-image';
+import { lanePositionClasses } from './lane-styles';
 
 type Props = {
   index: number;
-};
-
-const lanePositionClasses: Record<Lane, string> = {
-  0: 'translate-x-[16cqw]',
-  1: 'translate-x-[33cqw]',
-  2: 'translate-x-[50cqw]',
-  3: 'translate-x-[67cqw]',
-  4: 'translate-x-[84cqw]',
 };
 
 export const FallingItem = ({ index }: Props) => {
