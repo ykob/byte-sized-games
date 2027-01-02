@@ -29,7 +29,7 @@ const gameFrameStyles = {
     // Background
     'bg-bg-main',
     // Container Query
-    '@container/content [container-type:size]',
+    '@container/game [container-type:size]',
   ],
   // PC/タブレット表示時のフレーム枠線・影・アスペクト比
   desktopFrame: [
@@ -43,7 +43,7 @@ const gameFrameStyles = {
 
 export const GameContent = ({ children }: PropsWithChildren) => {
   return (
-    <div className="@container/content [container-type:size]">
+    <div className="@container/content">
       <div className="@min-[480px]/content:grid @min-[480px]/content:min-h-[100svh] @min-[480px]/content:place-items-center">
         <div className={cn(layoutResponsiveStyles.medium, layoutResponsiveStyles.large)}>
           <Header />

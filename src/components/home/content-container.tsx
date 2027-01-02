@@ -8,7 +8,7 @@ export const ContentContainer = ({ children }: PropsWithChildren) => {
         // Sizing & Margin
         'mx-auto max-w-[1080px]',
         // Container Query
-        '[container-type:size] [container-name:content]'
+        '@container/content'
       )}
     >
       <div
