@@ -70,13 +70,7 @@ export const resetCatcherPositionXAtom = atom(null, (_, set) => {
 
 // Falling Items
 export type FallingItemType =
-  | 'SUCCESS_1'
-  | 'SUCCESS_2'
-  | 'SUCCESS_3'
-  | 'SUCCESS_4'
-  | 'SUCCESS_5'
-  | 'SUCCESS_6'
-  | 'FAULT';
+  'SUCCESS_1' | 'SUCCESS_2' | 'SUCCESS_3' | 'SUCCESS_4' | 'SUCCESS_5' | 'SUCCESS_6' | 'FAULT';
 type FallingItem = {
   index: number;
   x: Lane;
