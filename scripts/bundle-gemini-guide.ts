@@ -1,7 +1,7 @@
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 
-const ENTRY_FILE = 'GEMINI.md';
+const ENTRY_FILE = 'AGENTS.md';
 const OUTPUT_DIR = '.gemini';
 const OUTPUT_FILE = path.join(OUTPUT_DIR, 'styleguide.md');
 
@@ -44,8 +44,8 @@ try {
 
   const finalContent = [h1Title, ...bundledSections].filter(Boolean).join('\n\n');
 
-  if (!fs.existsSync(path.dirname(OUTPUT_DIR))) {
-    fs.mkdirSync(path.dirname(OUTPUT_DIR), { recursive: true });
+  if (!fs.existsSync(OUTPUT_DIR)) {
+    fs.mkdirSync(OUTPUT_DIR, { recursive: true });
   }
 
   fs.writeFileSync(OUTPUT_FILE, finalContent, 'utf8');
