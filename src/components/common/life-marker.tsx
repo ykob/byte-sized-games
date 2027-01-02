@@ -8,9 +8,10 @@ type Props = {
 export const LifeMarker = ({ lost }: Props) => {
   return (
     <img
+      aria-hidden="true"
       className="h-auto w-[8cqw] object-contain"
       src={lost ? LifeLostImage.src : LifeImage.src}
-      alt={lost ? 'Life lost' : 'Life'}
+      alt=""
     />
   );
 };

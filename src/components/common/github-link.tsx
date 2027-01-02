@@ -5,6 +5,7 @@ export const GithubLink = () => {
   return (
     <IconButton
       as="a"
+      aria-label="GitHub repository"
       buttonType="secondary"
       circle
       href="https://github.com/ykob/byte-sized-games"
